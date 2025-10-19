@@ -1,0 +1,192 @@
+/* ==============================
+   Global Overlay Styles
+============================== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.55); /* Dimmed background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(4px);
+}
+
+/* ==============================
+   Modal Container (General)
+============================== */
+.details-modal,
+.modal {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  padding: 25px 30px;
+  max-width: 500px;
+  width: 90%;
+  text-align: left;
+  position: relative;
+  animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ==============================
+   Details Modal Specifics
+============================== */
+.details-modal .details-content h3 {
+  font-size: 1.3rem;
+  color: #0b4635;
+  font-weight: 700;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #0b4635;
+  padding-bottom: 5px;
+}
+
+.details-modal p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+  color: #222;
+}
+
+/* ==============================
+   Buttons
+============================== */
+button {
+  border: none;
+  outline: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  margin: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 0.9rem;
+}
+
+/* Main actions in details modal */
+.reschedule-button {
+  background-color: #ffd966;
+  color: #333;
+}
+
+.reschedule-button:hover {
+  background-color: #f3c93b;
+}
+
+.approve-button {
+  background-color: #4caf50;
+  color: white;
+}
+
+.approve-button:hover {
+  background-color: #43a047;
+}
+
+.cancel-button {
+  background-color: #e53935;
+  color: white;
+}
+
+.cancel-button:hover {
+  background-color: #c62828;
+}
+
+.notification-button {
+  background-color: #0277bd;
+  color: white;
+}
+
+.notification-button:hover {
+  background-color: #015a8c;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Close buttons (general small modals) */
+.details-content button:last-child,
+.modal button:last-child {
+  background-color: #ccc;
+  color: #111;
+}
+
+.details-content button:last-child:hover,
+.modal button:last-child:hover {
+  background-color: #b3b3b3;
+}
+
+/* ==============================
+   Input & Textarea
+============================== */
+input[type="date"],
+input[type="time"],
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  font-size: 0.95rem;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* ==============================
+   Checkbox Labels
+============================== */
+.modal label {
+  display: block;
+  font-size: 0.9rem;
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+.modal label input {
+  margin-right: 8px;
+}
+
+/* ==============================
+   Table Row Styling
+============================== */
+.view-button {
+  background-color: #046c4e;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.view-button:hover {
+  background-color: #02583d;
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+@media (max-width: 600px) {
+  .details-modal,
+  .modal {
+    width: 95%;
+    padding: 20px;
+  }
+  button {
+    width: 100%;
+    margin: 5px 0;
+  }
+}

@@ -1,0 +1,165 @@
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+.navbar a {
+  margin-left: 1.5rem;
+  font-weight: 500;
+  color: #4b5563;
+  text-decoration: none;
+}
+.navbar a:hover {
+  color: #1f2937;
+  text-decoration: underline;
+}
+.info-screen {
+  position: relative;
+  margin: 10px;
+  margin-left: 25%;
+  padding: 20px;
+  border-radius: 20px 20px 7px 7px;
+  max-width: 800px;
+  max-height: 600px;
+  overflow-y: auto;
+  border: 2px solid #0e0c0c;
+  display: inline-block;
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
+  background-color: rgba(207, 202, 207, 0.374);
+  z-index: 1;
+}
+
+.info-screen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('./logo.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3; /* adjust this for transparency */
+  z-index: -1;
+  border-radius: 20px 20px 7px 7px; /* match parent border radius */
+}
+
+
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  margin-top: 2px;
+}
+.info-form {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 20px 0;
+
+}
+.input-group {
+  position: relative;
+  margin: 5px 0;
+  width: 100%;
+}
+.input-group label {
+  position: absolute;
+  top: 49%;                /* start vertically centered */
+  left: 2px;
+  text-align: left;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: gray;
+  pointer-events: none;
+  transition: 0.2s ease all;
+  background: rgb(248, 250, 251);       /* gives a clean background when it floats */
+  padding: 0 4px;
+  width: 95%;
+  height: 95%;
+}
+.info-form textarea input {
+  resize: vertical;
+  min-height: 80px;
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.info-form input,
+.info-form select,
+.info-form textarea {
+  width: 100%;
+  padding: 5px;
+  border: 1px solid #ccc;
+  background: none;
+  font-size: 16px;
+  outline: none;
+  margin: 0px 0 0px;
+
+}
+/* Inputs (text, number, date) */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group input:valid + label {
+  top: 0px;
+  left: 8px;
+  font-size: 12px;
+  color: black;
+  background-color: white;
+  font-size: 16px;
+  width: auto;
+  height: 20px;
+}
+
+/* Select */
+.input-group select:focus + label,
+.input-group select:valid + label {
+  top: 0%;
+  left: 8px;
+  font-size: 12px;
+  color: black;
+  background-color: white;
+  font-size: 16px;
+  width: auto;
+  height: 20px;
+
+}
+
+/* Textarea */
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label {
+  top: 0px;
+  left: 8px;  
+  width: 15%;
+  font-size: 12px;
+  color: black;
+  background-color: white;
+  font-size: 16px;
+  height: 20px;
+ 
+
+}
+
+
+
+.info-form .submit-button {
+  background-color: #76d879;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  max-width: 20%;
+}
+
+.info-form .submit-button:hover {
+  background-color: #45a049;
+}
+/* Example CSS */
+.phone-form-container {
+  display: none;
+}
+.phone-form-container.show {
+  display: block;
+}

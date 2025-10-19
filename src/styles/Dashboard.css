@@ -1,0 +1,318 @@
+/* General layout */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  background: linear-gradient(135deg, #FFD54F, #388E3C) !important;
+  /* background: linear-gradient(135deg, #dbeafe, #fce7f3); */
+  font-family: Arial, sans-serif;
+  flex-direction: column;
+}
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 1;
+  width:99%;
+  margin-top: 9%;
+  height: 100vh; /* full viewport height */
+  background-image: url('/login-logo.jpg');
+  background-size: cover; /* Cover entire container */
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 40%;
+  border-radius: 10px;
+}
+
+/* Sidebar */
+.sidebar {
+  position: relative;
+  /* gap: 10px; */
+  /* height: 100vh; */
+  width: 250px;
+  background:#32316E;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-title {
+  padding: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  border-bottom: 1px solid #047857;
+  text-align: center;
+  background-color: #FDFD04;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  height: 90vh;
+}
+
+.menu-item {
+  background: none;
+  row-gap: 10px;
+  border: none;
+  color: white;
+  padding: 12px 15px;
+  margin: 5px 0;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer !important;
+  transition: background 0.3s ease;
+}
+
+.menu-item:hover {
+  background: #423ff1d6;
+}
+
+.menu-item.active {
+  background: #423ff1d6;
+}
+
+/* Main content */
+.main-content {
+  position: absolute;
+  width: 75%;
+  left: 20%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 15px 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+  color: #1B7E13;
+  font-size: 20px;
+}
+
+.logout-btn {
+  background: #dc2626;
+  border: none;
+  padding: 8px 16px;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #b91c1c;
+}
+
+/* Content area */
+.content-area {
+  padding: 30px;
+  position: relative;
+  
+}
+
+/* Appointment form */
+.form-container {
+  opacity: 100%;
+  background: white;
+  padding: 25px;
+  max-width: 500px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2 {
+  margin-bottom: 20px;
+  color: #065f46;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 8px;
+  font-size: 14px;
+  cursor: text;
+}
+
+.form-group textarea {
+  resize: none;
+  height: 80px;
+}
+
+.book-btn {
+  background: #065f46;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.book-btn:hover {
+  background: #047857;
+}
+
+/* Notifications */
+.notification-list {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  list-style: none;
+  max-width: 400px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.notification-list li {
+  padding: 10px;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.notification-list li:last-child {
+  border-bottom: none;
+}
+.edit-btn {
+  background: #7aabd2;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 10px;
+} 
+.info-value {
+  font-weight: normal;
+  margin-left: 150px;
+  margin-top: -40px;
+  color: #555;
+  position: absolute;
+}
+/* Container */
+.profile-form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: -12px;
+  width: 90%;
+  max-width: 500px;
+  /* background-color: rgba(243, 245, 243, 0.475);   */
+  padding: 10px;
+  row-gap: 2px;
+
+}
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 20px 0;
+  width: 100%;
+  padding: 20px;
+  background-color: #ededed;
+  box-shadow: 10px 15px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+/* Input and Textarea Styling */
+.profile-form-group input,
+.profile-form-group textarea {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 12px 10px;
+  font-size: 16px;
+  outline: none;
+  height: 10px;
+  width: 100%;
+  background-color: #f8fafb;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+/* Label Default Position */
+.profile-form-group label {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 90%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: gray;
+  pointer-events: none;
+  transition: 0.3s ease all;
+  background-color: #f8fafb; /* matches input background */
+  padding: 0 5px;
+}
+
+/* FLOATING EFFECT - when input is focused or has text */
+.profile-form-group input:focus + label,
+.profile-form-group input:not(:placeholder-shown) + label,
+.profile-form-group textarea:focus + label,
+.profile-form-group textarea:not(:placeholder-shown) + label {
+  top: -2px;
+  left: 8px;
+  font-size: 12px;
+  color: #065f46;
+  background-color: transparent; /* matches input background */
+}
+
+/* Optional: Add a nice focus border */
+.profile-form-group input:focus,
+.profile-form-group textarea:focus {
+  border-color: #065f46;
+  box-shadow: 0 0 4px rgba(6, 95, 70, 0.3);
+}
+
+/* Security Section  */
+.security-section {
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  max-width: 500px;
+  margin-top: 30px;
+  padding: 10px;
+  background-color: #ece9e9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.security-section h3 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #065f46;
+}
+.change-btn {
+  color: black;
+  background-color: transparent;
+  text-decoration: underline;
+  text-align: left;
+  font-family: montserrat, sans-serif;
+  border: none;
+  padding: 10px;
+  width: auto;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+.change-btn:hover {
+  color: #065f46;
+  background-color: transparent;
+}
