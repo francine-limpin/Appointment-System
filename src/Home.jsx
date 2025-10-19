@@ -1,23 +1,16 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import { useAuth } from './auth/AuthContext';
 import './styles/signUp.css';
 
 
 function Home() {
+  const { login } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-
-  const handleLogin = (e) => {
-    e.preventDefault();
-    // Add your login validation logic here
-    if (password === "admin123" && email === "admin@example.com") {
-  navigate('/admin-dashboard');
-  return;
-} else {
-  navigate('/dashboard');
-}
-  };
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   return (
     <div className="mainscreen">
@@ -27,7 +20,22 @@ function Home() {
       <main>
         <div className="login-card">
           <h3 className="logintext">Log In</h3>
-          <form className="form" onSubmit={handleLogin}>
+          <form
+            className="form"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setError('');
+              setLoading(true);
+              try {
+                const usr = await login(email, password);
+                navigate(usr?.role === 'admin' ? '/admin-dashboard' : '/dashboard');
+              } catch (err) {
+                setError(err.message || 'Login failed');
+              } finally {
+                setLoading(false);
+              }
+            }}
+          >
             <input
               type="email"
               placeholder="Email"
@@ -44,12 +52,14 @@ function Home() {
               value={password}
               onChange={e => setPassword(e.target.value)}
             />
+            {error ? <div style={{ color: 'red', marginBottom: 8 }}>{error}</div> : null}
             <Link to="/forgotPass" className="signup-link">Forgot Password?</Link>
             <p className="signupText">
-              Don't have an account? 
-              <Link to="/signUp" className="signup-link"> Register</Link>
+              Don't have an account? <Link to="/signUp" className="signup-link">Register</Link>
             </p>
-            <button type="submit" className="submit-button">Log In</button>
+            <button type="submit" className="submit-button" disabled={loading}>
+              {loading ? 'Logging in...' : 'Log In'}
+            </button>
           </form>
         </div>
       </main>

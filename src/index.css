@@ -77,6 +77,8 @@ main {
     align-items: center;
   }
 }
+
+
 main .left{
   max-width: 500px;
   text-align: center;
