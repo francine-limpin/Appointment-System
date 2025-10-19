@@ -1,8 +1,12 @@
 // import { BrowserRouter, Route, Link } from "react-router-dom";
 import '../styles/signUp.css';
 import { useState } from "react";
+import { useAuth } from "../auth/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 function SignUp() {
+  const { register } = useAuth();
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     birthdate: "",
@@ -12,7 +16,8 @@ function SignUp() {
     contact: "",
     medicalHistory: "",
     email: "",
-    password: ""
+    password: "",
+    confirmPassword: ""
   });
 
   const handleChange = (e) => {
@@ -20,14 +25,19 @@ function SignUp() {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.password !== formData.confirmPassword) {
       alert("Passwords do not match!");
       return;
     }
-    console.log("Patient Info Submitted:", formData);
-    alert("Patient information submitted successfully!");
+    try {
+      const payload = { name: formData.name, email: formData.email, password: formData.password };
+      await register(payload);
+      navigate('/dashboard');
+    } catch (err) {
+      alert(err.message || 'Registration failed');
+    }
   };
   const Password = () => {
     if (formData.password !== formData.confirmPassword) {

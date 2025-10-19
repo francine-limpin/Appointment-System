@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import AppointmentTable from "./AppointmentTable";
 import Sidebar from "./Sidebar";
-import "../styles/AdminDashboard.css";
+import "../styles/Admin-dashboard.css";
 
 const AdminDashboard = () => {
   const [appointments, setAppointments] = useState([
