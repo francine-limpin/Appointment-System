@@ -24,17 +24,45 @@ app.use((req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`Server listening on http://localhost:${port}`);
+  console.log(`✅ Server listening on http://localhost:${port}`);
 });
 
-// Seed an admin user if none exists (email: admin@example.com, password: admin123)
+// 🧩 Seed users for testing
 (async () => {
-  const hasAdmin = usersDb.data.users.some(u => u.role === 'admin');
-  if (!hasAdmin) {
-    const passwordHash = await bcrypt.hash('admin123', 10);
-    await usersDb.createUser({ email: 'admin@example.com', passwordHash, name: 'Admin', role: 'admin' });
-    console.log('Seeded default admin: admin@example.com / admin123');
+  const usersToSeed = [
+    {
+      name: 'Admin User',
+      email: 'admin@example.com',
+      password: 'admin123',
+      role: 'admin',
+    },
+    {
+      name: 'Dr. John Smith',
+      email: 'doctor@example.com',
+      password: 'doctor123',
+      role: 'doctor',
+    },
+    {
+      name: 'Patient Jane Doe',
+      email: 'patient@example.com',
+      password: 'patient123',
+      role: 'patient',
+    },
+  ];
+
+  for (const user of usersToSeed) {
+    const exists = usersDb.data.users.some((u) => u.email === user.email);
+    if (!exists) {
+      const passwordHash = await bcrypt.hash(user.password, 10);
+      await usersDb.createUser({
+        name: user.name,
+        email: user.email,
+        passwordHash,
+        role: user.role,
+      });
+      console.log(`✅ Seeded ${user.role}: ${user.email} / ${user.password}`);
+    } else {
+      console.log(`⚠️ ${user.role} already exists: ${user.email}`);
+    }
   }
 })();
-
-
